@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-cluster-ip-service
+spec:
+  selector:
+    app: nginx
+  type: ClusterIP
+  ports:
+    - port: 80 # 클러스터 안에서 접근하게 되는 클러스터 포트
+      targetPort: 80 # 컨테이너의 포트

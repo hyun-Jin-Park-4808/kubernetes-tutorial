@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  selector:
+    app: nginx-app ## deployment의 label과 일치해야 한다., 타케팅할 deployment
+    type: back-end
+  type: NodePort
+  ports:
+    - port: 80 ## Service의 포트, 컨테이너로부터 서비스의 포트로 이어진다.
+      targetPort: 80 ## Container의 포트
+      nodePort: 30080 ## External Node 포트, 외부에 노출되는 노드의 포트, 서비스의 80번, 컨테이너의 80번과 노드의 30080번이 연결된다.
+      ## 30080번으로 들어온 요청은 컨테이너의 80번으로 전달되고 서비스의 80번으로 전달된다.

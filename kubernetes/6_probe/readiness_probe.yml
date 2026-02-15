@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: / ## 어디로 요청 보낼지 지정
+              port: 80
+            initialDelaySeconds: 5 ## 얼마나 기다렸다가 첫 요청을 넣을지 지정
+            periodSeconds: 5 ## 얼마나 자주 요청을 보낼지 지정
